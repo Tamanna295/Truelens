@@ -15,9 +15,17 @@ RUN groupadd --gid 10001 truelens \
 COPY requirements.runtime.txt .
 
 # CPU-only wheels keep the inference image smaller than CUDA-enabled builds.
+RUN pip install --upgrade pip setuptools wheel
+
+RUN pip install typing-extensions==4.12.2
+
 RUN pip install --index-url https://download.pytorch.org/whl/cpu \
-        torch==2.7.0 torchvision==0.22.0 \
-    && pip install -r requirements.runtime.txt
+        torch==2.7.0 torchvision==0.22.0
+
+RUN pip install -r requirements.runtime.txt
+#RUN pip install --index-url https://download.pytorch.org/whl/cpu \
+      #  torch==2.7.0 torchvision==0.22.0 \
+    #&& pip install -r requirements.runtime.txt'''
 
 COPY app ./app
 COPY datasets ./datasets
