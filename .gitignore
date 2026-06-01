@@ -1,0 +1,38 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Node
+node_modules/
+dist/
+.vite/
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Model artifacts and generated reports
+backend/ml_models/*.pkl
+backend/ml_models/*.pt
+backend/ml_models/*.pth
+backend/ml_models/*.h5
+backend/ml_models/*.onnx
+backend/ml_models/*.joblib
+backend/ml_models/*metrics.json
+backend/ml_models/*feature_weights.json
+!backend/ml_models/fake_news_pipeline.joblib
+!backend/ml_models/image_forgery_efficientnet_b0.pt
+backend/generated_reports/
+backend/*.pdf
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

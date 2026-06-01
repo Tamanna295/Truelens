@@ -1,0 +1,31 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    env_file:
+      - ./backend/.env
+    environment:
+      APP_ENV: development
+      AUTH_COOKIE_SAMESITE: lax
+      AUTH_COOKIE_SECURE: "false"
+      BACKEND_CORS_ORIGINS: http://localhost:8080,http://127.0.0.1:8080
+      PORT: "8000"
+      WEB_CONCURRENCY: "1"
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_reports:/app/generated_reports
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_BASE_URL: /api/v1
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "8080:8080"
+
+volumes:
+  backend_reports:
